@@ -53,8 +53,8 @@
 		<Menu>
 			<MenuTrigger
 				class={[
-					'inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] font-medium text-fg/90 backdrop-blur transition-colors hover:bg-white/[0.08] data-open:bg-white/[0.08]',
-					large ? 'h-14 px-5 text-[15px]' : 'h-11 px-4 text-sm'
+					'inline-flex items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] font-medium text-fg/90 backdrop-blur transition-colors hover:bg-white/[0.08] data-open:bg-white/[0.08]',
+					large ? 'h-14 min-w-[12.5rem] px-5 text-[15px]' : 'h-11 min-w-[11rem] px-4 text-sm'
 				]}
 			>
 				{primary ? 'Other platforms' : 'Choose a platform'}
