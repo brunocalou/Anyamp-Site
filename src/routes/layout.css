@@ -1,0 +1,207 @@
+@layer ui-sdk;
+@import 'tailwindcss';
+
+@font-face {
+	font-family: 'Inter';
+	src: url('/fonts/inter-latin.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Arial sized to Inter's metrics, so the text does not move when Inter arrives. */
+@font-face {
+	font-family: 'Inter Fallback';
+	src: local('Arial');
+	ascent-override: 90.44%;
+	descent-override: 22.52%;
+	line-gap-override: 0%;
+	size-adjust: 107.12%;
+}
+
+/* Anyamp's own dark theme (theme.json in the app). */
+@theme {
+	--font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+	--color-bg: #0a0a0f;
+	--color-fg: #f4f2fa;
+	--color-card: #13121a;
+	--color-popover: #18171f;
+	--color-muted: #1a1922;
+	--color-muted-fg: #a39fb5;
+	--color-border: #25232f;
+	--color-ring: #a78bfa;
+	--color-primary: #a78bfa;
+	--color-primary-fg: #14102a;
+	--color-brand-from: #8b5cf6;
+	--color-brand-via: #d946ef;
+	--color-brand-to: #fb7185;
+	--color-spotify: #1ed760;
+	--color-youtube: #ff3355;
+	--color-soundcloud: #ff7a33;
+	--color-applemusic: #ff4d63;
+	--color-radio: #fb923c;
+	--color-local: #a78bfa;
+
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 18px;
+	--radius-xl: 24px;
+
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+	--animate-drift: drift 18s ease-in-out infinite alternate;
+	--animate-drift-slow: drift 26s ease-in-out infinite alternate-reverse;
+	--animate-marquee: marquee 45s linear infinite;
+	--animate-rise: rise 1s var(--ease-out-expo) both;
+
+	@keyframes drift {
+		from {
+			transform: translate3d(-6%, -4%, 0) scale(1);
+		}
+		to {
+			transform: translate3d(6%, 5%, 0) scale(1.12);
+		}
+	}
+	@keyframes marquee {
+		to {
+			transform: translate3d(-50%, 0, 0);
+		}
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 28px, 0);
+		}
+	}
+}
+
+@layer base {
+	html {
+		color-scheme: dark;
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+		background: var(--color-bg);
+	}
+	body {
+		background: var(--color-bg);
+		color: var(--color-fg);
+		font-family: var(--font-sans);
+		font-feature-settings: 'cv11', 'ss01';
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+		overflow-x: clip;
+	}
+	::selection {
+		background: color-mix(in oklab, var(--color-brand-via) 45%, transparent);
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-ring);
+		outline-offset: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 1ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 1ms !important;
+		}
+	}
+}
+
+@utility text-brand {
+	background-image: linear-gradient(
+		100deg,
+		var(--color-brand-from),
+		var(--color-brand-via) 50%,
+		var(--color-brand-to)
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+@utility bg-brand {
+	background-image: linear-gradient(
+		120deg,
+		var(--color-brand-from),
+		var(--color-brand-via) 55%,
+		var(--color-brand-to)
+	);
+}
+
+/* A hairline of the brand gradient around a card. */
+@utility ring-brand {
+	border: 1px solid transparent;
+	background:
+		linear-gradient(var(--color-card), var(--color-card)) padding-box,
+		linear-gradient(
+				130deg,
+				color-mix(in oklab, var(--color-brand-from) 85%, transparent),
+				color-mix(in oklab, var(--color-brand-via) 45%, transparent) 40%,
+				var(--color-border) 72%
+			)
+			border-box;
+}
+
+/* Film grain over the page. */
+@utility grain {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* A card that lights up under the pointer (--x and --y come from Spotlight). */
+@utility spotlight {
+	background-image: radial-gradient(
+		420px circle at var(--x, 50%) var(--y, -20%),
+		color-mix(in oklab, var(--color-brand-via) 14%, transparent),
+		transparent 65%
+	);
+}
+
+/* ui-sdk popups and panels. */
+[data-slot='menu-content'] {
+	transform-origin: var(--transform-origin);
+	transition:
+		opacity 160ms var(--ease-out-expo),
+		transform 220ms var(--ease-out-expo);
+}
+[data-slot='menu-content'][data-starting-style],
+[data-slot='menu-content'][data-ending-style] {
+	opacity: 0;
+	transform: scale(0.96) translateY(-4px);
+}
+[data-slot='accordion-panel'] {
+	overflow: hidden;
+	height: var(--accordion-panel-height);
+	transition: height 320ms var(--ease-out-expo);
+}
+[data-slot='accordion-panel'][data-starting-style],
+[data-slot='accordion-panel'][data-ending-style] {
+	height: 0;
+}
+
+/* Reveal on scroll, once scripts run (app.html adds .js). */
+.js [data-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 28px, 0);
+	transition:
+		opacity 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms),
+		transform 1.1s var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+.js [data-reveal][data-visible] {
+	opacity: 1;
+	transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.js [data-reveal] {
+		opacity: 1;
+		transform: none;
+	}
+}
