@@ -64,7 +64,7 @@
 			<MenuContent
 				sideOffset={8}
 				align="start"
-				class="z-50 min-w-[17rem] rounded-2xl border border-white/10 bg-popover/95 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl"
+				class="z-50 min-w-[17rem] rounded-2xl border border-white/10 bg-popover/95 p-1.5 text-left shadow-2xl shadow-black/60 backdrop-blur-xl"
 			>
 				{#each known && primary ? others : DOWNLOADS as download (download.platform)}
 					<MenuItem
@@ -75,7 +75,7 @@
 								<span class="grid size-9 place-items-center rounded-lg bg-white/[0.06] text-fg">
 									<BrandIcon name={brand[download.platform]} size={17} />
 								</span>
-								<span class="flex flex-col">
+								<span class="flex flex-col items-start">
 									<span class="text-sm font-semibold">{download.name}</span>
 									<span class="text-xs text-muted-fg">{m.platforms[download.platform].detail}</span>
 								</span>

@@ -46,16 +46,17 @@
 					</span>
 					<h3 class="mt-6 text-2xl font-bold tracking-tight">{download.name}</h3>
 					<p class="mt-1 text-sm text-muted-fg">{m.platforms[download.platform].detail}</p>
-					<p class="mt-5 text-[15px] leading-relaxed text-pretty text-muted-fg">{m.platforms[download.platform].note}</p>
+					<p class="mt-5 mb-8 text-[15px] leading-relaxed text-pretty text-muted-fg">{m.platforms[download.platform].note}</p>
 					<a
 						href={download.url}
 						download
 						class={[
-							'mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full font-semibold transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5',
+							'mt-auto inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-5 py-3 text-[15px] leading-tight font-semibold transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5',
 							mine ? 'bg-brand text-white' : 'bg-white/[0.07] text-fg hover:bg-white/[0.11]'
 						]}
 					>
-						<Icon name="download" size={18} /> {format(m.download.forPlatform, { name: download.name })}
+						<Icon name="download" size={18} class="shrink-0" />
+						<span class="min-w-0 text-left">{format(m.download.forPlatform, { name: download.name })}</span>
 					</a>
 				</li>
 			{/each}
