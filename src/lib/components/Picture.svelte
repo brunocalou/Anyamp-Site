@@ -10,9 +10,10 @@
 		sizes?: string;
 		eager?: boolean;
 		class?: string;
+		style?: string;
 	}
 
-	let { src, widths, width, height, alt, sizes = '100vw', eager = false, class: className = '' }: Props = $props();
+	let { src, widths, width, height, alt, sizes = '100vw', eager = false, class: className = '', style }: Props = $props();
 
 	const file = (ext: string, w?: number) => (w ? `/img/${src}-${w}.${ext}` : `/img/${src}.${ext}`);
 	const srcset = (ext: string) =>
@@ -30,6 +31,7 @@
 		{height}
 		{alt}
 		class={className}
+		{style}
 		loading={eager ? 'eager' : 'lazy'}
 		decoding={eager ? 'sync' : 'async'}
 		fetchpriority={eager ? 'high' : 'auto'}

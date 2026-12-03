@@ -6,12 +6,6 @@
 	import { detectPlatform } from '#lib/platform.ts';
 	import { DOWNLOADS, type Platform } from '#lib/site.ts';
 
-	interface Props {
-		version: string;
-	}
-
-	let { version }: Props = $props();
-
 	let platform = $state<Platform | null>(null);
 	onMount(() => (platform = detectPlatform()));
 
@@ -30,7 +24,7 @@
 			<h2 id="download-title" class="mt-4 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
 				Press play in a minute.
 			</h2>
-			<p class="mt-5 text-lg text-muted-fg">Version {version}, for every desktop. It keeps itself up to date.</p>
+			<p class="mt-5 text-lg text-muted-fg">For every desktop. It keeps itself up to date.</p>
 		</div>
 
 		<ul class="mt-16 grid gap-5 md:grid-cols-3">

@@ -111,15 +111,17 @@
 						your own track.
 					</p>
 				</div>
-				<Picture
-					src="dj"
-					widths={[640, 1100]}
-					width={1100}
-					height={630}
-					sizes="(min-width: 768px) 50vw, 100vw"
-					alt="Anyamp's DJ deck: a turntable with a spinning record, a tonearm, filter and echo knobs and a pitch fader."
-					class="h-auto w-full"
-				/>
+				<div class="px-6 pb-6 sm:px-8 sm:pb-8">
+					<Picture
+						src="dj"
+						widths={[640, 1097]}
+						width={1097}
+						height={627}
+						sizes="(min-width: 1280px) 560px, (min-width: 768px) 45vw, 90vw"
+						alt="Anyamp's DJ deck: a turntable with a spinning record, a tonearm, filter and echo knobs and a pitch fader."
+						class="mx-auto h-auto w-full max-w-[520px] drop-shadow-[0_20px_30px_rgb(0_0_0/0.5)]"
+					/>
+				</div>
 			</article>
 
 			<article

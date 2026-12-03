@@ -48,8 +48,11 @@ export interface Skin {
 	name: string;
 	kind: 'Classic' | 'Modern';
 	file: string;
+	/** The image file's size. */
 	width: number;
 	height: number;
+	/** How wide it shows at most, in CSS pixels: the size the app draws it. */
+	displayWidth: number;
 	blurb: string;
 }
 
@@ -61,6 +64,7 @@ export const SKINS: Skin[] = [
 		file: 'base-2.91.wsz',
 		width: 1100,
 		height: 464,
+		displayWidth: 550,
 		blurb: 'The one that started it all: Winamp 2.91’s own look, pixel for pixel.'
 	},
 	{
@@ -70,6 +74,7 @@ export const SKINS: Skin[] = [
 		file: 'Winamp5_Classified_v5.5.wsz',
 		width: 1100,
 		height: 464,
+		displayWidth: 550,
 		blurb: 'Winamp 5’s brushed steel and blue glass, as a classic skin.'
 	},
 	{
@@ -79,6 +84,7 @@ export const SKINS: Skin[] = [
 		file: 'Syrogenesis_v5.wsz',
 		width: 1100,
 		height: 464,
+		displayWidth: 550,
 		blurb: 'A cockpit of cyan readouts and gunmetal, straight out of 2003.'
 	},
 	{
@@ -86,8 +92,9 @@ export const SKINS: Skin[] = [
 		name: 'HeadAmp',
 		kind: 'Modern',
 		file: 'HeadAMP.wal',
-		width: 1520,
-		height: 788,
+		width: 760,
+		height: 394,
+		displayWidth: 560,
 		blurb: 'A modern skin shaped like a head, with speakers for ears and a video screen face.'
 	},
 	{
@@ -95,8 +102,9 @@ export const SKINS: Skin[] = [
 		name: 'Van Helsing',
 		kind: 'Modern',
 		file: 'Van_Helsing.wal',
-		width: 750,
-		height: 744,
+		width: 375,
+		height: 372,
+		displayWidth: 300,
 		blurb: 'A spinning buzzsaw of a player, with its own transparent shape.'
 	}
 ];

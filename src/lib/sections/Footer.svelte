@@ -29,7 +29,7 @@
 		</div>
 
 		<p
-			class="text-brand mt-16 text-center text-[clamp(4.5rem,22vw,19rem)] leading-[0.8] font-extrabold tracking-[-0.06em] select-none opacity-90"
+			class="text-brand mt-16 pb-[0.12em] text-center text-[clamp(4.5rem,22vw,19rem)] leading-none font-extrabold tracking-[-0.06em] select-none opacity-90"
 			aria-hidden="true"
 		>
 			Anyamp

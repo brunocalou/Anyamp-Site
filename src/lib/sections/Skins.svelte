@@ -55,14 +55,17 @@
 							class="relative grid aspect-[16/10] place-items-center overflow-hidden bg-[radial-gradient(circle_at_center,rgb(255_255_255/0.05)_1px,transparent_1px)] bg-[size:18px_18px] p-6 sm:p-12"
 						>
 							<div class="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgb(139_92_246/0.22),transparent)]" aria-hidden="true"></div>
-							<Picture
-								src="skins/{skin.id}"
-								widths={[]}
-								width={skin.width}
-								height={skin.height}
-								alt="Anyamp playing with the {skin.name} skin."
-								class="relative max-h-full w-auto max-w-full object-contain drop-shadow-[0_24px_40px_rgb(0_0_0/0.65)] {skin.kind === 'Classic' ? '[image-rendering:pixelated]' : ''}"
-							/>
+							<div class="relative flex h-full w-full items-center justify-center">
+								<Picture
+									src="skins/{skin.id}"
+									widths={[]}
+									width={skin.width}
+									height={skin.height}
+									alt="Anyamp playing with the {skin.name} skin."
+									class="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_24px_40px_rgb(0_0_0/0.65)] {skin.kind === 'Classic' ? '[image-rendering:pixelated]' : ''}"
+									style="max-width: min(100%, {skin.displayWidth}px)"
+								/>
+							</div>
 						</div>
 						<div class="flex flex-col gap-4 border-t border-white/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
 							<div>

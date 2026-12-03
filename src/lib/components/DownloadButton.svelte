@@ -7,11 +7,10 @@
 	import Icon from './Icon.svelte';
 
 	interface Props {
-		version: string;
 		size?: 'md' | 'lg';
 	}
 
-	let { version, size = 'lg' }: Props = $props();
+	let { size = 'lg' }: Props = $props();
 
 	// Until the page knows the visitor's system, the button leads to all of them.
 	let platform = $state<Platform | null>(null);
@@ -86,6 +85,6 @@
 		</Menu>
 	</div>
 	<p class="text-[13px] text-muted-fg">
-		Version {version} · Free · {primary ? primary.detail : 'macOS, Windows and Linux'}
+		Free · {primary ? primary.detail : 'macOS, Windows and Linux'}
 	</p>
 </div>

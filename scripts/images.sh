@@ -11,31 +11,46 @@ trap 'rm -rf "$TMP"' EXIT
 rm -rf "$OUT"
 mkdir -p "$OUT/skins"
 
-avif() { avifenc --speed 4 -q 62 -y 420 "$1" "$2" >/dev/null; }
+# <png> <avif> [quality]: text in screenshots stays sharp at a higher quality.
+avif() { avifenc --speed 4 -q "${3:-70}" -y 444 "$1" "$2" >/dev/null; }
 
-# <name> <source> <crop or ""> <widths...>
+# <name> <source> <crop or ""> <avif quality> <widths...>
 shot() {
-  local name=$1 src=$2 crop=$3
-  shift 3
+  local name=$1 src=$2 crop=$3 quality=$4
+  shift 4
   local base="$TMP/$name.png"
   if [[ -n "$crop" ]]; then magick "$src" -crop "$crop" +repage "$base"; else cp "$src" "$base"; fi
   for w in "$@"; do
     magick "$base" -resize "${w}x>" -strip "$TMP/$name-$w.png"
-    avif "$TMP/$name-$w.png" "$OUT/$name-$w.avif"
+    avif "$TMP/$name-$w.png" "$OUT/$name-$w.avif" "$quality"
     magick "$TMP/$name-$w.png" -strip -define png:compression-level=9 PNG24:"$OUT/$name-$w.png"
   done
   magick identify -format "$name %w %h\n" "$base"
 }
 
 {
-  shot radio "$SRC/radio.png" "" 640 1280 1920
-  shot visualizer "$SRC/visualizer.png" "1620x744+268+184" 640 1280
-  shot dj "$SRC/dj.png" "1100x630+766+242" 640 1100
-  shot visualizer-poster "$SRC/visualizer-poster.png" "" 1120
+  shot radio "$SRC/radio.png" "" 88 640 1280 1920
+  shot visualizer-poster "$SRC/visualizer-poster.png" "" 72 1120
 
+  # The DJ deck alone: its plinth, the corners around it transparent.
+  magick "$SRC/dj.png" -crop 1097x627+767+243 +repage \
+    \( +clone -alpha extract -fill black -colorize 100 -fill white -draw "roundrectangle 0,0 1096,626 20,20" \) \
+    -alpha off -compose CopyOpacity -composite "$TMP/dj-deck.png"
+  for w in 640 1097; do
+    magick "$TMP/dj-deck.png" -resize "${w}x>" -strip "$TMP/dj-$w.png"
+    avif "$TMP/dj-$w.png" "$OUT/dj-$w.avif" 80
+    magick "$TMP/dj-$w.png" -strip -define png:compression-level=9 "$OUT/dj-$w.png"
+  done
+  magick identify -format "dj %w %h\n" "$TMP/dj-deck.png"
+
+  # Classic skins are pixel art: doubled with nearest-neighbour they stay crisp on dense screens.
+  # Modern skins are drawn, not pixel art: kept at the size the app shows them.
   for f in "$SRC"/skins/*.png; do
     name="$(basename "$f" -1.png)"
-    magick "$f" -filter point -resize 200% "$TMP/skin-$name.png"
+    case "$name" in
+      headamp | vanhelsing) cp "$f" "$TMP/skin-$name.png" ;;
+      *) magick "$f" -filter point -resize 200% "$TMP/skin-$name.png" ;;
+    esac
     avif "$TMP/skin-$name.png" "$OUT/skins/$name.avif"
     magick "$TMP/skin-$name.png" -strip -define png:compression-level=9 "$OUT/skins/$name.png"
     magick identify -format "skin-$name %w %h\n" "$TMP/skin-$name.png"

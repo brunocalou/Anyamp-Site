@@ -9,9 +9,6 @@
 	import Skins from '#lib/sections/Skins.svelte';
 	import Sources from '#lib/sections/Sources.svelte';
 	import { DESCRIPTION, DOWNLOADS, FAQ, GITHUB_URL, SITE_URL, TITLE } from '#lib/site.ts';
-	import type { PageProps } from './$types';
-
-	let { data }: PageProps = $props();
 
 	const structured = $derived(
 		JSON.stringify([
@@ -21,7 +18,6 @@
 				name: 'Anyamp',
 				applicationCategory: 'MultimediaApplication',
 				operatingSystem: 'macOS, Windows, Linux',
-				softwareVersion: data.version,
 				description: DESCRIPTION,
 				url: SITE_URL,
 				image: `${SITE_URL}/og.jpg`,
@@ -65,7 +61,7 @@
 		as="image"
 		type="image/avif"
 		imagesrcset="/img/radio-640.avif 640w, /img/radio-1280.avif 1280w, /img/radio-1920.avif 1920w"
-		imagesizes="(min-width: 1152px) 1152px, 100vw"
+		imagesizes="(min-width: 1024px) 1024px, 100vw"
 		fetchpriority="high"
 	/>
 	{@html `<script type="application/ld+json">${structured}</script>`}
@@ -73,12 +69,12 @@
 
 <Nav />
 <main id="main">
-	<Hero version={data.version} />
+	<Hero />
 	<Sources />
 	<Features />
 	<Skins />
 	<Pricing />
-	<Download version={data.version} />
+	<Download />
 	<Faq />
 </main>
 <Footer />

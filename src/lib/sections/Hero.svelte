@@ -1,12 +1,6 @@
 <script lang="ts">
 	import DownloadButton from '#lib/components/DownloadButton.svelte';
 	import Picture from '#lib/components/Picture.svelte';
-
-	interface Props {
-		version: string;
-	}
-
-	let { version }: Props = $props();
 </script>
 
 <section class="relative isolate overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32" aria-labelledby="hero-title">
@@ -32,8 +26,8 @@
 				href="#features"
 				class="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-3 pl-1.5 text-[13px] text-fg/80 backdrop-blur transition-colors hover:bg-white/[0.08]"
 			>
-				<span class="bg-brand rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">New</span>
-				Version {version}: your local files, Español and 简体中文
+				<span class="bg-brand rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">Free</span>
+				No ads, no account, every platform
 				<span class="text-muted-fg transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
 			</a>
 
@@ -52,24 +46,24 @@
 			</p>
 
 			<div class="mt-10">
-				<DownloadButton {version} />
+				<DownloadButton />
 			</div>
 		</div>
 
-		<div class="relative mx-auto mt-20 max-w-6xl [perspective:2400px] sm:mt-24">
+		<div class="relative mx-auto mt-20 max-w-5xl sm:mt-24">
 			<div
 				class="absolute -inset-x-10 top-10 bottom-0 -z-10 rounded-[3rem] bg-[radial-gradient(60%_60%_at_50%_40%,rgb(168_85_247/0.45),transparent)]"
 				aria-hidden="true"
 			></div>
 			<div
-				class="origin-top rounded-[18px] border border-white/10 bg-card/60 p-1.5 shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)] ring-1 ring-black/40 sm:rounded-[22px] sm:p-2 motion-safe:[transform:rotateX(10deg)] motion-safe:transition-transform motion-safe:duration-1000 motion-safe:hover:[transform:rotateX(2deg)]"
+				class="rounded-[18px] border border-white/10 bg-card/60 p-1.5 shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)] ring-1 ring-black/40 sm:rounded-[22px] sm:p-2"
 			>
 				<Picture
 					src="radio"
 					widths={[640, 1280, 1920]}
 					width={1920}
 					height={1050}
-					sizes="(min-width: 1152px) 1152px, 100vw"
+					sizes="(min-width: 1024px) 1024px, 100vw"
 					alt="Anyamp's Radio page: a world map dotted with live stations and a list of what is on the air."
 					eager
 					class="h-auto w-full rounded-[12px] sm:rounded-[16px]"
@@ -77,7 +71,7 @@
 			</div>
 
 			<div
-				class="absolute -right-2 -bottom-12 w-[46%] max-w-[440px] rotate-[-3deg] drop-shadow-[0_30px_40px_rgb(0_0_0/0.7)] sm:-right-10 sm:-bottom-16"
+				class="absolute -right-2 -bottom-12 w-[46%] max-w-[440px] drop-shadow-[0_30px_40px_rgb(0_0_0/0.7)] sm:-right-10 sm:-bottom-16"
 			>
 				<Picture
 					src="skins/base-2.91"
