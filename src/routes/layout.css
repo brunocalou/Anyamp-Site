@@ -95,6 +95,10 @@
 		text-rendering: optimizeLegibility;
 		overflow-x: clip;
 	}
+	/* The <img> inside is what lays out (sized, centered): the wrapper adds no box of its own. */
+	picture {
+		display: contents;
+	}
 	::selection {
 		background: color-mix(in oklab, var(--color-brand-via) 45%, transparent);
 	}
