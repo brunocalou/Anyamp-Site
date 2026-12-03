@@ -8,21 +8,23 @@
 	} from '@ui-sdk/svelte/accordion';
 	import Icon from '#lib/components/Icon.svelte';
 	import { reveal } from '#lib/actions.ts';
-	import { FAQ } from '#lib/site.ts';
+	import { useI18n } from '#lib/i18n/index.ts';
+
+	const { m } = useI18n();
 
 </script>
 
 <section id="faq" class="relative scroll-mt-24 py-28 sm:py-32" aria-labelledby="faq-title">
 	<div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 		<div use:reveal data-reveal>
-			<p class="text-brand text-sm font-semibold tracking-[0.2em] uppercase">Questions</p>
+			<p class="text-brand text-sm font-semibold tracking-[0.2em] uppercase">{m.faq.eyebrow}</p>
 			<h2 id="faq-title" class="mt-4 text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
-				Good to know.
+				{m.faq.title}
 			</h2>
 		</div>
 
 		<Accordion class="divide-y divide-white/[0.07] border-y border-white/[0.07]">
-			{#each FAQ as item (item.id)}
+			{#each m.faq.items as item (item.id)}
 				<AccordionItem value={item.id}>
 					<AccordionHeader>
 						<AccordionTrigger

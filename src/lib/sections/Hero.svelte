@@ -1,6 +1,16 @@
 <script lang="ts">
 	import DownloadButton from '#lib/components/DownloadButton.svelte';
 	import Picture from '#lib/components/Picture.svelte';
+	import { useI18n } from '#lib/i18n/index.ts';
+
+	const { m } = useI18n();
+
+	// The headline's size follows its longest line, so each line fits on one row on a desktop in
+	// every language (a CJK character is about twice as wide as a Latin letter).
+	const width = (line: string) =>
+		[...line].reduce((sum, c) => sum + (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1.9 : 1), 0);
+	const longest = Math.max(...[m.hero.line1, m.hero.line2, m.hero.line3].map(width));
+	const headline = `clamp(2.75rem, min(10vw, ${(160 / longest).toFixed(2)}vw), 8.5rem)`;
 </script>
 
 <section class="relative isolate overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32" aria-labelledby="hero-title">
@@ -26,23 +36,23 @@
 				href="#features"
 				class="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-3 pl-1.5 text-[13px] text-fg/80 backdrop-blur transition-colors hover:bg-white/[0.08]"
 			>
-				<span class="bg-brand rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">Free</span>
-				No ads, no account, every platform
+				<span class="bg-brand rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">{m.hero.badge}</span>
+				{m.hero.badgeText}
 				<span class="text-muted-fg transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
 			</a>
 
 			<h1
 				id="hero-title"
-				class="text-[clamp(3rem,10vw,8.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em] text-balance"
+				class="leading-[0.9] font-extrabold tracking-[-0.045em] text-balance"
+				style:font-size={headline}
 			>
-				<span class="block">All your music.</span>
-				<span class="block text-fg/90">Every source.</span>
-				<span class="text-brand block pb-[0.08em]">One player.</span>
+				<span class="block">{m.hero.line1}</span>
+				<span class="block text-fg/90">{m.hero.line2}</span>
+				<span class="text-brand block pb-[0.08em]">{m.hero.line3}</span>
 			</h1>
 
 			<p class="mt-8 max-w-2xl text-lg leading-relaxed text-pretty text-muted-fg sm:text-xl">
-				Your files, Spotify, YouTube, Apple Music, SoundCloud and thousands of live radio stations, in one beautiful app.
-				Dressed in the Winamp skins you grew up with. Free, for macOS, Windows and Linux.
+				{m.hero.body}
 			</p>
 
 			<div class="mt-10">
@@ -64,7 +74,7 @@
 					width={1920}
 					height={1050}
 					sizes="(min-width: 1024px) 1024px, 100vw"
-					alt="Anyamp's Radio page: a world map dotted with live stations and a list of what is on the air."
+					alt={m.hero.shotAlt}
 					eager
 					class="h-auto w-full rounded-[12px] sm:rounded-[16px]"
 				/>
@@ -78,7 +88,7 @@
 					widths={[]}
 					width={1100}
 					height={464}
-					alt="The classic Winamp 2.91 player, playing in Anyamp."
+					alt={m.hero.winampAlt}
 					class="h-auto w-full [image-rendering:pixelated]"
 				/>
 			</div>

@@ -2,38 +2,16 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Picture from '#lib/components/Picture.svelte';
 	import { playInView, reveal, spotlight } from '#lib/actions.ts';
+	import { useI18n } from '#lib/i18n/index.ts';
 
+	const { m } = useI18n();
 	const small = [
-		{
-			icon: 'folder',
-			title: 'Your files, found for you',
-			body: 'Anyamp looks through Music, Downloads, Desktop and Documents and lists every song. Type to filter.'
-		},
-		{
-			icon: 'radio',
-			title: 'The world’s radio on a map',
-			body: 'Thousands of live stations from Radio Browser. Zoom into a country, press a dot, listen.'
-		},
-		{
-			icon: 'languages',
-			title: 'Speaks your language',
-			body: 'English, Español, Português and 简体中文, following your system or your choice.'
-		},
-		{
-			icon: 'keyboard',
-			title: 'Keys that just work',
-			body: 'Space plays and pauses, ⌘← and ⌘→ skip, and your keyboard’s media keys too.'
-		},
-		{
-			icon: 'refresh',
-			title: 'Updates itself',
-			body: 'New versions arrive on their own, signed, and install when you say so.'
-		},
-		{
-			icon: 'search',
-			title: 'Paste a link, press play',
-			body: 'A Spotify, YouTube or SoundCloud link pasted in Search becomes a track. No account needed.'
-		}
+		{ icon: 'folder', ...m.features.files },
+		{ icon: 'radio', ...m.features.radio },
+		{ icon: 'languages', ...m.features.languages },
+		{ icon: 'keyboard', ...m.features.keys },
+		{ icon: 'refresh', ...m.features.updates },
+		{ icon: 'search', ...m.features.links }
 	] as const;
 
 	// The app's theme presets (src/themes.rs).
@@ -53,12 +31,12 @@
 <section id="features" class="relative scroll-mt-24 py-28 sm:py-36" aria-labelledby="features-title">
 	<div class="mx-auto max-w-7xl px-5 sm:px-8">
 		<div class="max-w-3xl" use:reveal data-reveal>
-			<p class="text-brand text-sm font-semibold tracking-[0.2em] uppercase">Features</p>
+			<p class="text-brand text-sm font-semibold tracking-[0.2em] uppercase">{m.features.eyebrow}</p>
 			<h2 id="features-title" class="mt-4 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
-				A music player that does more than play.
+				{m.features.title}
 			</h2>
 			<p class="mt-5 max-w-2xl text-lg text-pretty text-muted-fg">
-				Watch your music, scratch it, dress it up. Everything is built into one fast, native app.
+				{m.features.body}
 			</p>
 		</div>
 
@@ -72,10 +50,9 @@
 				<div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 					<div>
 						<span class="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-primary"><Icon name="waves" /></span>
-						<h3 class="mt-5 text-3xl font-bold tracking-tight">Visualizers that hear it</h3>
+						<h3 class="mt-5 text-3xl font-bold tracking-tight">{m.features.visualizer.title}</h3>
 						<p class="mt-3 text-pretty text-muted-fg">
-							Shader worlds that move with the bass, the beat and the highs of what plays. Pick Horizon, Aurora, Tunnel and
-							more, full screen or beside your music. On macOS they hear Spotify and YouTube too.
+							{m.features.visualizer.body}
 						</p>
 					</div>
 					<div class="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl shadow-black/60">
@@ -89,7 +66,7 @@
 							playsinline
 							preload="none"
 							poster="/img/visualizer-poster-1120.avif"
-							aria-label="The Horizon visualizer: a neon synthwave valley racing toward a setting sun, in time with the music."
+							aria-label={m.features.visualizer.video}
 						>
 							<source src="/visualizer.mp4" type="video/mp4" />
 						</video>
@@ -105,10 +82,9 @@
 			>
 				<div class="p-6 sm:p-8">
 					<span class="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-primary"><Icon name="disc" /></span>
-					<h3 class="mt-5 text-2xl font-bold tracking-tight">A DJ deck for every song</h3>
+					<h3 class="mt-5 text-2xl font-bold tracking-tight">{m.features.dj.title}</h3>
 					<p class="mt-2 text-pretty text-muted-fg">
-						Put a record on and scratch it, forwards and back. Pitch fader, filter, echo and a backspin, with the needle on
-						your own track.
+						{m.features.dj.body}
 					</p>
 				</div>
 				<div class="px-6 pb-6 sm:px-8 sm:pb-8">
@@ -118,7 +94,7 @@
 						width={1097}
 						height={627}
 						sizes="(min-width: 1280px) 560px, (min-width: 768px) 45vw, 90vw"
-						alt="Anyamp's DJ deck: a turntable with a spinning record, a tonearm, filter and echo knobs and a pitch fader."
+						alt={m.features.dj.alt}
 						class="mx-auto h-auto w-full max-w-[520px] drop-shadow-[0_20px_30px_rgb(0_0_0/0.5)]"
 					/>
 				</div>
@@ -132,13 +108,12 @@
 			>
 				<div class="p-6 sm:p-8">
 					<span class="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-primary"><Icon name="palette" /></span>
-					<h3 class="mt-5 text-2xl font-bold tracking-tight">Make it yours</h3>
+					<h3 class="mt-5 text-2xl font-bold tracking-tight">{m.features.themes.title}</h3>
 					<p class="mt-2 text-pretty text-muted-fg">
-						Synthwave, Frutiger Aero, Vinyl Café and more, light or dark. Or pick your own colors and a background picture,
-						and share the theme as text.
+						{m.features.themes.body}
 					</p>
 				</div>
-				<ul class="grid grid-cols-3 gap-2.5 px-6 pb-6 sm:gap-3 sm:px-8 sm:pb-8" aria-label="Theme presets">
+				<ul class="grid grid-cols-3 gap-2.5 px-6 pb-6 sm:gap-3 sm:px-8 sm:pb-8" aria-label={m.features.themes.label}>
 					{#each themes as theme (theme.name)}
 						<li class="overflow-hidden rounded-xl border border-white/[0.08] bg-[#100f16]">
 							<div class="h-10 sm:h-12" style:background="linear-gradient(120deg, {theme.gradient.join(', ')})"></div>

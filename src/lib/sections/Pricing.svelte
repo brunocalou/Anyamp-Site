@@ -3,26 +3,21 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { reveal } from '#lib/actions.ts';
 	import { STRIPE_URL } from '#lib/site.ts';
+	import { useI18n } from '#lib/i18n/index.ts';
 
-	const included = [
-		'Every feature, on every platform',
-		'Spotify, YouTube, Apple Music, SoundCloud and radio',
-		'Winamp skins, themes and visualizers',
-		'Updates, forever',
-		'No ads, no account, no tracking'
-	];
+	const { m } = useI18n();
+
 </script>
 
 <section id="pricing" class="relative scroll-mt-24 py-28 sm:py-36" aria-labelledby="pricing-title">
 	<div class="mx-auto max-w-7xl px-5 sm:px-8">
 		<div class="mx-auto max-w-3xl text-center" use:reveal data-reveal>
-			<p class="text-brand text-sm font-semibold tracking-[0.2em] uppercase">Pricing</p>
+			<p class="text-brand text-sm font-semibold tracking-[0.2em] uppercase">{m.pricing.eyebrow}</p>
 			<h2 id="pricing-title" class="mt-4 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
-				Free. Entirely.
+				{m.pricing.title}
 			</h2>
 			<p class="mt-5 text-lg text-pretty text-muted-fg">
-				Anyamp is a labor of love, made by one person. It costs nothing and always will. If it makes your days sound
-				better, you can chip in.
+				{m.pricing.body}
 			</p>
 		</div>
 
@@ -32,10 +27,10 @@
 				<p class="text-sm font-semibold text-muted-fg">Anyamp</p>
 				<p class="mt-3 flex items-baseline gap-2">
 					<span class="text-7xl font-extrabold tracking-tight sm:text-8xl">$0</span>
-					<span class="text-muted-fg">forever</span>
+					<span class="text-muted-fg">{m.pricing.forever}</span>
 				</p>
 				<ul class="mt-8 grid gap-3.5">
-					{#each included as item (item)}
+					{#each m.pricing.included as item (item)}
 						<li class="flex items-start gap-3 text-[15px]">
 							<span class="bg-brand mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-white">
 								<Icon name="check" size={13} />
@@ -48,7 +43,7 @@
 					href="#download"
 					class="mt-10 inline-flex h-12 items-center gap-2 rounded-full bg-fg px-6 font-semibold text-bg transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5"
 				>
-					<Icon name="download" size={18} /> Get Anyamp
+					<Icon name="download" size={18} /> {m.pricing.get}
 				</a>
 			</div>
 
@@ -60,9 +55,9 @@
 				<span class="grid size-12 place-items-center rounded-2xl bg-[#635bff]/15 text-[#a5a0ff]">
 					<Icon name="heart" size={22} />
 				</span>
-				<h3 class="mt-6 text-2xl font-bold tracking-tight">Support Anyamp</h3>
+				<h3 class="mt-6 text-2xl font-bold tracking-tight">{m.pricing.supportTitle}</h3>
 				<p class="mt-3 text-pretty text-muted-fg">
-					A coffee, a record, whatever feels right. Every bit keeps new features and new platforms coming.
+					{m.pricing.supportBody}
 				</p>
 				<div class="mt-auto pt-10">
 					{#if STRIPE_URL}
@@ -71,17 +66,17 @@
 							rel="noopener"
 							class="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#635bff] px-6 font-semibold text-white shadow-[0_12px_40px_-12px] shadow-[#635bff] transition-[transform,background-color] duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5 hover:bg-[#7a73ff]"
 						>
-							<BrandIcon name="stripe" size={18} /> Donate with Stripe
+							<BrandIcon name="stripe" size={18} /> {m.pricing.donate}
 						</a>
 					{:else}
 						<span
 							class="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#635bff]/30 px-6 font-semibold text-white/80"
 							aria-disabled="true"
 						>
-							<BrandIcon name="stripe" size={18} /> Donations open soon
+							<BrandIcon name="stripe" size={18} /> {m.pricing.soon}
 						</span>
 					{/if}
-					<p class="mt-3 text-center text-xs text-muted-fg">Secure checkout by Stripe. Any amount.</p>
+					<p class="mt-3 text-center text-xs text-muted-fg">{m.pricing.secure}</p>
 				</div>
 			</div>
 		</div>

@@ -1,18 +1,21 @@
 <script lang="ts">
+	import { useI18n } from '#lib/i18n/index.ts';
+
+	const { m } = useI18n();
 	const sources = [
-		{ name: 'Your music files', color: 'var(--color-local)' },
+		{ name: m.sources.files, color: 'var(--color-local)' },
 		{ name: 'Spotify', color: 'var(--color-spotify)' },
 		{ name: 'YouTube', color: 'var(--color-youtube)' },
 		{ name: 'Apple Music', color: 'var(--color-applemusic)' },
 		{ name: 'SoundCloud', color: 'var(--color-soundcloud)' },
-		{ name: 'Live radio', color: 'var(--color-radio)' },
-		{ name: 'Pasted links', color: 'var(--color-brand-via)' }
+		{ name: m.sources.radio, color: 'var(--color-radio)' },
+		{ name: m.sources.links, color: 'var(--color-brand-via)' }
 	];
 </script>
 
 <section class="relative border-y border-white/[0.06] py-10" aria-labelledby="sources-title">
 	<h2 id="sources-title" class="mb-6 px-5 text-center text-[11px] font-semibold tracking-[0.18em] text-balance text-muted-fg uppercase sm:text-xs sm:tracking-[0.25em]">
-		One library, everything you listen to
+		{m.sources.title}
 	</h2>
 	<div class="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
 		<ul class="flex w-max gap-4 animate-marquee motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">

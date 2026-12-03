@@ -3,6 +3,7 @@
 	import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/svelte/menu';
 	import { DOWNLOADS, type Platform } from '#lib/site.ts';
 	import { detectPlatform } from '#lib/platform.ts';
+	import { format, useI18n } from '#lib/i18n/index.ts';
 	import BrandIcon from './BrandIcon.svelte';
 	import Icon from './Icon.svelte';
 
@@ -11,6 +12,7 @@
 	}
 
 	let { size = 'lg' }: Props = $props();
+	const { m } = useI18n();
 
 	// Until the page knows the visitor's system, the button leads to all of them.
 	let platform = $state<Platform | null>(null);
@@ -33,7 +35,7 @@
 			download={primary ? '' : undefined}
 			class={[
 				'group bg-brand relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full font-semibold text-white shadow-[0_10px_40px_-10px] shadow-fuchsia-500/60 transition-[transform,box-shadow] duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5 hover:shadow-fuchsia-500/80 active:translate-y-0 active:scale-[0.98]',
-				large ? 'h-14 min-w-[16.5rem] px-7 text-[17px]' : 'h-11 min-w-[13rem] px-5 text-[15px]'
+				large ? 'h-14 min-w-[16.5rem] px-7 text-[17px] whitespace-nowrap' : 'h-11 min-w-[13rem] px-5 text-[15px]'
 			]}
 		>
 			<span
@@ -42,10 +44,10 @@
 			></span>
 			{#if primary}
 				<BrandIcon name={brand[primary.platform]} size={large ? 20 : 17} />
-				<span>Download for {primary.name}</span>
+				<span>{format(m.download.forPlatform, { name: primary.name })}</span>
 			{:else}
 				<Icon name="download" size={large ? 20 : 17} />
-				<span>Download Anyamp</span>
+				<span>{m.download.generic}</span>
 			{/if}
 		</a>
 
@@ -56,7 +58,7 @@
 					large ? 'h-14 min-w-[12.5rem] px-5 text-[15px]' : 'h-11 min-w-[11rem] px-4 text-sm'
 				]}
 			>
-				{primary ? 'Other platforms' : 'Choose a platform'}
+				{primary ? m.download.other : m.download.choose}
 				<Icon name="chevron" size={16} class="transition-transform duration-300 in-data-open:rotate-180" />
 			</MenuTrigger>
 			<MenuContent
@@ -75,7 +77,7 @@
 								</span>
 								<span class="flex flex-col">
 									<span class="text-sm font-semibold">{download.name}</span>
-									<span class="text-xs text-muted-fg">{download.detail}</span>
+									<span class="text-xs text-muted-fg">{m.platforms[download.platform].detail}</span>
 								</span>
 							</a>
 						{/snippet}
@@ -85,6 +87,6 @@
 		</Menu>
 	</div>
 	<p class="text-[13px] text-muted-fg">
-		Free · {primary ? primary.detail : 'macOS, Windows and Linux'}
+		{m.download.free} · {primary ? m.platforms[primary.platform].detail : m.download.everywhere}
 	</p>
 </div>

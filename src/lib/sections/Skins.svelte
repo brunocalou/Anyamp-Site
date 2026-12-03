@@ -5,6 +5,12 @@
 	import Picture from '#lib/components/Picture.svelte';
 	import { reveal } from '#lib/actions.ts';
 	import { SKINS } from '#lib/site.ts';
+	import { format, useI18n } from '#lib/i18n/index.ts';
+
+	const { m } = useI18n();
+	// The skin formats in the text show as code.
+	const bodyParts = m.skins.body.split(/(\.wsz|\.wal)/);
+	const [museumBefore, museumAfter] = m.skins.more.split('{museum}');
 </script>
 
 <section id="skins" class="relative scroll-mt-24 overflow-hidden py-28 sm:py-36" aria-labelledby="skins-title">
@@ -16,22 +22,22 @@
 		<div class="grid items-end gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" use:reveal data-reveal>
 			<div>
 				<p class="flex items-center gap-2 text-sm font-semibold tracking-[0.2em] text-[#f93821] uppercase">
-					<BrandIcon name="winamp" size={16} /> Winamp skins
+					<BrandIcon name="winamp" size={16} /> {m.skins.eyebrow}
 				</p>
 				<h2 id="skins-title" class="mt-4 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance">
-					It really whips the llama’s… you know.
+					{m.skins.title}
 				</h2>
 			</div>
 			<p class="text-lg text-pretty text-muted-fg">
-				Anyamp wears classic <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-fg">.wsz</code> and
-				modern <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-fg">.wal</code> Winamp skins, shaped
-				windows and all. Download one below and drop it on the app to try it.
+				{#each bodyParts as part, i (i)}{#if part === '.wsz' || part === '.wal'}<code
+							class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-fg">{part}</code
+						>{:else}{part}{/if}{/each}
 			</p>
 		</div>
 
 		<Tabs defaultValue={SKINS[0].id} class="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]">
 			<TabsList
-				aria-label="Skins"
+				aria-label={m.skins.list}
 				class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0"
 			>
 				{#each SKINS as skin (skin.id)}
@@ -41,7 +47,7 @@
 					>
 						<span class="flex flex-col">
 							<span class="font-semibold whitespace-nowrap">{skin.name}</span>
-							<span class="text-xs text-muted-fg">{skin.kind} skin</span>
+							<span class="text-xs text-muted-fg">{skin.kind === 'classic' ? m.skins.classic : m.skins.modern}</span>
 						</span>
 						<span class="hidden size-2 rounded-full bg-white/15 transition-colors group-data-selected:bg-[#f93821] lg:block" aria-hidden="true"></span>
 					</TabsTab>
@@ -61,8 +67,8 @@
 									widths={[]}
 									width={skin.width}
 									height={skin.height}
-									alt="Anyamp playing with the {skin.name} skin."
-									class="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_24px_40px_rgb(0_0_0/0.65)] {skin.kind === 'Classic' ? '[image-rendering:pixelated]' : ''}"
+									alt={format(m.skins.alt, { name: skin.name })}
+									class="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_24px_40px_rgb(0_0_0/0.65)] {skin.kind === 'classic' ? '[image-rendering:pixelated]' : ''}"
 									style="max-width: min(100%, {skin.displayWidth}px)"
 								/>
 							</div>
@@ -70,7 +76,7 @@
 						<div class="flex flex-col gap-4 border-t border-white/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
 							<div>
 								<p class="font-semibold">{skin.name}</p>
-								<p class="mt-1 text-sm text-pretty text-muted-fg">{skin.blurb}</p>
+								<p class="mt-1 text-sm text-pretty text-muted-fg">{m.skins.blurbs[skin.id]}</p>
 							</div>
 							<a
 								href="/skins/{skin.file}"
@@ -78,7 +84,7 @@
 								class="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10"
 							>
 								<Icon name="download" size={16} />
-								Download {skin.file.split('.').pop()?.toUpperCase()}
+								{format(m.skins.download, { ext: skin.file.split('.').pop()?.toUpperCase() ?? '' })}
 							</a>
 						</div>
 					</div>
@@ -87,11 +93,11 @@
 		</Tabs>
 
 		<p class="mt-8 text-sm text-muted-fg" use:reveal data-reveal>
-			Thousands more live in the <a
+			{museumBefore}<a
 				href="https://skins.webamp.org"
 				class="font-medium text-fg underline decoration-white/30 underline-offset-4 hover:decoration-white"
-				rel="noopener">Winamp Skin Museum</a
-			>. Skins belong to their authors.
+				rel="noopener">{m.skins.museum}</a
+			>{museumAfter}
 		</p>
 	</div>
 </section>
