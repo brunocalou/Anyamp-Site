@@ -21,3 +21,12 @@ npm run check      # types
 - **Skins** in `static/skins/` belong to their authors.
 
 Deployed by Cloudflare Pages from `main`: build command `npm run build`, output directory `build`.
+
+## License
+
+The site © 2026 Bruno Calou, under [CC BY-NC-SA 4.0](LICENSE)
+(Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International): use, share and change it with credit, not
+for commercial purposes, and share what you make from it under this same license.
+
+Not covered, each under its own terms: the skins in `static/skins/`, which belong to their authors, the Inter font in
+`static/fonts/` (SIL Open Font License 1.1) and the packages the site is built with.
