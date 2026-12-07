@@ -3,8 +3,8 @@ export const SITE_URL = 'https://anyamp.brunocalou.com';
 export const UPDATES_URL = 'https://anyamp-updates.brunocalou.com';
 export const GITHUB_URL = 'https://github.com/brunocalou/Anyamp';
 
-/** The Stripe Payment Link for donations: empty until there is one. */
-export const STRIPE_URL = '';
+/** The Stripe Payment Link for donations. Empty shows "Donations open soon" instead. */
+export const STRIPE_URL = 'https://buy.stripe.com/dRm8wO4SAa8ocRe4heawo01';
 
 export type Platform = 'macos' | 'windows' | 'linux';
 
